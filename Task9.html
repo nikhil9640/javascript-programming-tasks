@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Task 9: Move Zeros to End</h3>
+    <label>Enter Array (comma separated numbers): </label>
+    <input type="text" id="input9" value="0, 1, 0, 3, 12" style="width:300px;">
+    <button onclick="runTask9()">Shift</button>
+    <p id="result9"></p>
+
+    <script>
+    function moveZeros(arr) {
+        let result = [];
+        let zeroCount = 0;
+        for (let i = 0; i < arr.length; i++) {
+            if (arr[i] === 0) {
+                zeroCount++;
+            } else {
+                result.push(arr[i]);
+            }
+        }
+        for (let i = 0; i < zeroCount; i++) {
+            result.push(0);
+        }
+        return result;
+    }
+
+    function runTask9() {
+        let rawInput = document.getElementById("input9").value;
+        let arr = rawInput.split(',').map(item => Number(item.trim()));
+        
+        let result = moveZeros(arr);
+        document.getElementById("result9").innerText = `Output Array: ${JSON.stringify(result)}`;
+    }
+    </script>
+</body>
+</html>

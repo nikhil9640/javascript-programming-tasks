@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Task 5: Sum of Multiples</h3>
+    <label>Enter Limit (N): </label>
+    <input type="number" id="input5_N" value="20" style="width:60px;">
+    <label> Enter Multiple Factor (k): </label>
+    <input type="number" id="input5_k" value="3" style="width:60px;">
+    <button onclick="runTask5()">Calculate Sum</button>
+    <p id="result5"></p>
+
+    <script>
+    function sumMultiples(N, k) {
+        let sum = 0;
+        if(k <= 0) return 0;
+        for (let i = k; i <= N; i += k) {
+            sum += i;
+        }
+        return sum;
+    }
+
+    function runTask5() {
+        let N = parseInt(document.getElementById("input5_N").value);
+        let k = parseInt(document.getElementById("input5_k").value);
+        if (isNaN(N) || isNaN(k)) {
+            document.getElementById("result5").innerText = "Please fill values correctly.";
+            return;
+        }
+        let result = sumMultiples(N, k);
+        document.getElementById("result5").innerText = `Output: ${result}`;
+    }
+    </script>
+</body>
+</html>

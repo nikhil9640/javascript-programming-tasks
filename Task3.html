@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Task 3: Palindrome Number Checker</h3>
+    <label>Enter an integer (n): </label>
+    <input type="number" id="input3" value="1221">
+    <button onclick="runTask3()">Check</button>
+    <p id="result3"></p>
+
+    <script>
+    function isPalindrome(n) {
+        if (n < 0) return false;
+        let original = n;
+        let reversed = 0;
+        while (n > 0) {
+            let digit = n % 10;
+            reversed = (reversed * 10) + digit;
+            n = Math.floor(n / 10);
+        }
+        return original === reversed;
+    }
+
+    function runTask3() {
+        let val = parseInt(document.getElementById("input3").value);
+        if (isNaN(val)) {
+            document.getElementById("result3").innerText = "Please enter a valid number.";
+            return;
+        }
+        let result = isPalindrome(val);
+        document.getElementById("result3").innerText = `Output: ${result}`;
+    }
+    </script>
+</body>
+</html>

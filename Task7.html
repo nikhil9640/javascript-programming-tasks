@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Task 7: In-Place Array Rotation</h3>
+    <label>Enter Array (comma separated): </label>
+    <input type="text" id="input7_arr" value="1, 2, 3, 4, 5" style="width:250px;">
+    <label> Positions (k): </label>
+    <input type="number" id="input7_k" value="2" style="width:50px;">
+    <button onclick="runTask7()">Rotate</button>
+    <p id="result7"></p>
+
+    <script>
+    function rotateArrayInPlace(arr, k) {
+        if(arr.length === 0) return arr;
+        k = k % arr.length; 
+        if (k === 0) return arr;
+
+        function reverse(subArr, start, end) {
+            while (start < end) {
+                let temp = subArr[start];
+                subArr[start] = subArr[end];
+                subArr[end] = temp;
+                start++;
+                end--;
+            }
+        }
+        reverse(arr, 0, arr.length - 1);
+        reverse(arr, 0, k - 1);
+        reverse(arr, k, arr.length - 1);
+        return arr;
+    }
+    function runTask7() {
+        let rawInput = document.getElementById("input7_arr").value;
+        let k = parseInt(document.getElementById("input7_k").value);
+        let arr = rawInput.split(',').map(item => item.trim());
+        
+        if(isNaN(k)) k = 0;
+        rotateArrayInPlace(arr, k);
+        document.getElementById("result7").innerText = `Output Array: ${JSON.stringify(arr)}`;
+    }
+    </script>
+</body>
+</html>

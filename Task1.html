@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Task 1: Sum of Digits</h3>
+    <label>Enter an integer (n): </label>
+    <input type="number" id="input1" value="4729">
+    <button onclick="runTask1()">Calculate</button>
+    <p id="result1"></p>
+
+    <script>
+    function sumOfDigits(n) {
+        let sum = 0;
+        n = Math.abs(n); 
+        while (n > 0) {
+            sum += n % 10;
+            n = Math.floor(n / 10);
+        }
+        return sum;
+    }
+
+    function runTask1() {
+        let val = parseInt(document.getElementById("input1").value);
+        if (isNaN(val)) {
+            document.getElementById("result1").innerText = "Please enter a valid number.";
+            return;
+        }
+        let result = sumOfDigits(val);
+        document.getElementById("result1").innerText = `Output: ${result}`;
+    }
+    </script>
+</body>
+</html>
